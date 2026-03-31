@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gotcha.</title>
+    <!-- Space Grotesk: A very premium, modern, geometric sans-serif that looks amazing for tech/clean UIs -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+        
+        body, html {
+            margin: 0; padding: 0; width: 100%; height: 100%;
+            background-color: #050505; 
+            color: #fff;
+            font-family: 'Space Grotesk', sans-serif;
+            overflow: hidden;
+            display: flex; justify-content: center; align-items: center;
+        }
+
+        /* --- VERY SUBTLE BACKGROUND --- */
+        #bg-fools {
+            position: absolute;
+            top: -10vh; left: -10vw;
+            width: 120vw; height: 120vh;
+            transform: rotate(-5deg);
+            /* Extremely subtle - barely whispering in the background */
+            color: rgba(255, 255, 255, 0.015); 
+            font-size: 14px; 
+            font-weight: 500;
+            line-height: 1.8;
+            word-wrap: break-word;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+            user-select: none;
+        }
+
+        /* --- FOREGROUND --- */
+        #main-content {
+            position: relative;
+            z-index: 10;
+            width: 90%; max-width: 800px;
+            text-align: center;
+            display: flex; flex-direction: column; align-items: center; gap: 20px;
+        }
+
+        .type-line {
+            font-size: 2.2rem;
+            font-weight: 500;
+            min-height: 3rem;
+            position: relative;
+            letter-spacing: -0.5px;
+            color: #eeeeee;
+        }
+
+        .small-text {
+            font-size: 1.4rem;
+            color: #888888;
+            font-weight: 400;
+            margin-top: 50px;
+        }
+
+        /* Sleek white cursor */
+        .cursor::after {
+            content: '|';
+            color: #fff; 
+            margin-left: 4px;
+            font-weight: 300;
+            animation: blink 0.8s step-end infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        @media (max-width: 768px) {
+            .type-line { font-size: 1.5rem; min-height: 2.5rem; }
+            .small-text { font-size: 1.1rem; margin-top: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="bg-fools"></div>
+
+    <div id="main-content">
+        <div id="line0" class="type-line"></div>
+        <div id="line1" class="type-line"></div>
+        <div id="line2" class="type-line"></div>
+        <div id="line3" class="type-line small-text"></div>
+    </div>
+
+    <script>
+        const bgContainer = document.getElementById('bg-fools');
+        const patternStr = "(april fools) &nbsp;&nbsp;";
+        bgContainer.innerHTML = patternStr.repeat(2000); 
+
+        const linesToType = [
+            "You actually clicked. 😭",
+            "I guess you really wanted to see if it worked. 🤖",
+            "Have a good day ahead. 🤓☝🏻",
+            "(april fools)"
+        ];
+
+        let currentLineIndex = 0;
+        let charIndex = 0;
+
+        function typeLine() {
+            if (currentLineIndex >= linesToType.length) return; 
+            
+            const currentLineEl = document.getElementById('line' + currentLineIndex);
+            
+            document.querySelectorAll('.type-line').forEach(el => el.classList.remove('cursor'));
+            currentLineEl.classList.add('cursor');
+
+            const fullText = linesToType[currentLineIndex];
+
+            // Super fast typing speed
+            if (charIndex < fullText.length) {
+                currentLineEl.innerText = fullText.substring(0, charIndex + 1);
+                charIndex++;
+                setTimeout(typeLine, Math.random() * 20 + 10);
+            } 
+            else {
+                currentLineIndex++;
+                charIndex = 0;
+                
+                if (currentLineIndex < linesToType.length) {
+                    // Small delay between lines so it feels conversational but fast
+                    const pauseTime = (currentLineIndex === 3) ? 1200 : 400; 
+                    setTimeout(typeLine, pauseTime);
+                }
+            }
+        }
+
+        window.onload = () => {
+            setTimeout(typeLine, 400); 
+        };
+    </script>
+</body>
+</html>
